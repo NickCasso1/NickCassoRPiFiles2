@@ -1,7 +1,7 @@
 import time
 import spidev
 import sys
-sys.path.insert(0, '/home/pi/Documents/NickCassoRPIFiles2/utilities')
+sys.path.insert(0, '/home/pi/Documents/NickCassoRPiFiles2/utilities')
 import adc_utils
 vref = 3.3
 adc_utils.initialize_adc()

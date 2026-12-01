@@ -22,3 +22,12 @@ def read_adc():
 def cleanup():
     global spi
     spi.close()
+
+def read_adc_1():
+    global spi
+    # three lists corrresponds to 3 different arrays of addresses
+    mosi_data = [0x06, 0x40, 0x00]
+    miso_data = spi.xfer(mosi_data.copy())
+    # read into later
+    final_value = ((miso_data[1] & 0x0F) << 8) + miso_data[2]
+    return final_value
