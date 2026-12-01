@@ -18,11 +18,11 @@ try:
         #check current and previous level to see if there is a rising edge
         if current_input_level == GPIO.HIGH and prev_input_level == GPIO.LOW:
         #toggle led state
-        led_state = not led_state
-        GPIO.output(LED_0_PIN, led_state)
-        time.sleep(0.05)
+            led_state = not led_state
+            GPIO.output(LED_0_PIN, led_state)
+            time.sleep(0.05)
 
-    prev_input_level = current_input_level
+        prev_input_level = current_input_level
     time.sleep(0.01)
 except KeyboardInterrupt:
     print("A Keyboard interrupt was received, the program will not exit")
