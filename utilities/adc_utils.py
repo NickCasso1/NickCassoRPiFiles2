@@ -1,5 +1,4 @@
 import spidev
-spi = 0
 
 def initialize_adc():
     global spi
