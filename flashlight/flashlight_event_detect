@@ -1,0 +1,41 @@
+import RPi.GPIO as GPIO
+import sys
+# maybe figure out time later
+import time
+
+BUTTON_0_PIN = 16
+LED_0_PIN = 18
+
+GPIO.setmode(GPIO.BOARD)
+
+GPIO.setup(BUTTON_0_PIN, GPIO.IN)
+GPIO.setup(LED_0_PIN, GPIO.OUT)
+
+prev_input_level = 0 
+current_input_level = 0
+led_state = 0
+
+def rising_edge_callback(BUTTON_0_PIN):
+    GPIO.output(LED_0_PIN, GPIO.HIGH)
+    print("In rising_edge_callback")
+    while GPIO.input(BUTTON_0_PIN) == GPIO.HIGH:
+        print("abc")
+        time.sleep(0.1)
+    GPIO.output(LED_0_PIN, GPIO.LOW)
+    print("Leaving callback")
+
+GPIO.add_event_detect(BUTTON_0_PIN, GPIO.RISING, callback=rising_edge_callback, bouncetime=10)
+
+cnt = 0
+  
+try:
+    while True:
+        time.sleep(1)
+        print(cnt)
+        cnt = cnt + 1
+
+except KeyboardInterrupt:
+        print("A Keyboward interrupt was received, the program will not exit")
+        GPIO.output(LED_0_PIN, GPIO.LOW)
+        GPIO.cleanup()
+        sys.exit()
