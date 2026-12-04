@@ -66,15 +66,12 @@ try:
         
         photo_value = adc_utils.read_adc()
         photo_voltage = (photo_value / 4095.0) * 3.3
-        print("Raw ADC:", photo_value)
-        print("Voltage:", photo_voltage)
 
         if photo_voltage > 1.65:
             GPIO.output(LED_PIN, GPIO.HIGH)
-            print("LED ON")
         else:
             GPIO.output(LED_PIN, GPIO.LOW)
-            print("LED OFF")
+        
 
         
         if button_state == 1:
@@ -83,7 +80,6 @@ try:
             # need to take in data from remote_control.py and then update heading and position
             x_position += speed * 0.1 * math.cos(math.radians(heading))
             y_position += speed * 0.1 * math.sin(math.radians(heading))
-            print(f"X Position: {x_position:.2f}, Y Position: {y_position:.2f}, Heading: {heading:.2f}")
             command_center_payload = {'speed_publisher_name': last_name, 'x_position': x_position, 'y_position': y_position, 'heading': heading}
             client.publish(pub_topic_name, payload=json.dumps(command_center_payload), qos=0, retain=False)
 
